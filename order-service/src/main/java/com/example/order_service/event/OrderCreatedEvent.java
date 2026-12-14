@@ -62,5 +62,33 @@ public class OrderCreatedEvent {
     public Instant getCreatedAt() {
         return createdAt;
     }
+    //setters 
+    public void setOrderId(Long orderId) {
+    this.orderId = orderId;
+}
+
+public void setCustomerId(Long customerId) {
+    this.customerId = customerId;
+}
+
+public void setProductId(Long productId) {
+    this.productId = productId;
+}
+
+public void setQuantity(Integer quantity) {
+    this.quantity = quantity;
+}
+
+public void setAmount(BigDecimal amount) {
+    this.amount = amount;
+}
+
+public void setStatus(String status) {
+    this.status = status;
+}
+
+public void setCreatedAt(Instant createdAt) {
+    this.createdAt = createdAt;
+}
 }
 

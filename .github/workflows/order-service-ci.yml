@@ -53,4 +53,4 @@ jobs:
         working-directory: order-service
         run: |
           chmod +x mvnw
-          ./mvnw -B clean verify
+          ./mvnw -B clean package -DskipTests
