@@ -28,6 +28,6 @@ public class OrderEventConsumer {
         log.info("Amount: {}", event.getAmount());
         log.info("Status: {}", event.getStatus());
         log.info("Created At: {}", event.getCreatedAt());
-        log.info("____________________________________________")
+        log.info("____________________________________________");
     }
 }
