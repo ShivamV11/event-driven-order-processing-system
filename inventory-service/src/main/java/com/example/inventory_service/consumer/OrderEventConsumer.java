@@ -2,8 +2,11 @@
 package com.example.inventory_service.consumer;
 
 import com.example.inventory_service.dto.OrderCreatedEvent;
+import com.example.inventory_service.service.InventoryService;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
@@ -13,21 +16,32 @@ public class OrderEventConsumer {
     private static final Logger log =
             LoggerFactory.getLogger(OrderEventConsumer.class);
 
-    @KafkaListener(
-            topics = "order-created",
-            groupId = "inventory-service-group"
-    )
+    private final InventoryService inventoryService;
+
+    public OrderEventConsumer(InventoryService inventoryService) {
+        this.inventoryService = inventoryService;
+    }
+
+    @KafkaListener(topics = "order-created")
     public void consumeOrderCreatedEvent(OrderCreatedEvent event) {
 
-        log.info("Order event received successfully!");
+        log.info(
+                "OrderCreatedEvent received. OrderId: {}, ProductId: {}, Quantity: {}",
+                event.getOrderId(),
+                event.getProductId(),
+                event.getQuantity()
+        );
 
-        log.info("Order ID: {}", event.getOrderId());
-        log.info("Customer ID: {}", event.getCustomerId());
-        log.info("Product ID: {}", event.getProductId());
-        log.info("Quantity: {}", event.getQuantity());
-        log.info("Amount: {}", event.getAmount());
-        log.info("Status: {}", event.getStatus());
-        log.info("Created At: {}", event.getCreatedAt());
-        log.info("____________________________________________");
+        // Deduct inventory
+        inventoryService.deductStock(
+                event.getOrderId(),
+                event.getProductId(),
+                event.getQuantity()
+        );
+
+        log.info(
+                "Order processed successfully by Inventory Service. OrderId: {}",
+                event.getOrderId()
+        );
     }
 }
