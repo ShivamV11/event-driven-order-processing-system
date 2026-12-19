@@ -27,3 +27,8 @@ spring:
 
 server:
   port: 8082
+security:
+  oauth2:
+    resourceserver:
+      jwt:
+        issuer-uri: http://localhost:8180/realms/order-processing
