@@ -52,6 +52,19 @@ services:
     depends_on:
       - kafka
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: order-keycloak
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8180:8080"
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+
 volumes:
   postgres_data:
   kafka_data:
+  keycloak_data:
